@@ -151,22 +151,37 @@
   <div class="step">
     <div class="step-head"><div class="badge">1</div><h2>AIと、APIを「つなぐ」</h2></div>
     <p>
-      最初に一度だけ、あなたのAIに「orosyのAPIに接続していいよ」と教えます。
-      これは <strong>MCP（エム・シー・ピー）</strong> という、AIと外部サービスをつなぐ共通の規格を使います。
-      設定画面に、下の<strong>2つの情報を貼り付けるだけ</strong>です。
+      「つなぐ」とは、あなたのAIに <strong>「orosy の道具（仕入れのAPI）を使っていいよ」と一度だけ許可する</strong>ことです。
+      スマホに新しいアプリを1つ入れるようなもので、<strong>最初の1回だけ</strong>。これさえ済めば、あとは話しかけるだけになります。
+      つなぎ方には <strong>MCP</strong> という共通のしくみを使い、お使いのAIアプリの「設定」画面で行います。
     </p>
 
+    <p style="margin-bottom:6px;">まず、下の「接続情報」を用意します（このあと使います）。</p>
     <div class="kv">
       <div class="row"><div class="k">接続先（URL）</div><div class="v">https://4tmfjjxevd.execute-api.ap-northeast-1.amazonaws.com/mcp</div></div>
       <div class="row"><div class="k">認証（ヘッダー）</div><div class="v">Authorization: Bearer 〈あなたのAPIキー〉</div></div>
     </div>
-    <p class="cap" style="text-align:left;margin-top:-6px;">「〈あなたのAPIキー〉」の部分を、ポータルで発行したご自身のキーに置き換えてください。</p>
+    <p class="cap" style="text-align:left;margin-top:-6px;">「〈あなたのAPIキー〉」は、ポータルで発行したご自身のキーに置き換えます。</p>
 
-    <h3>お使いのツールでの、つなぎ方</h3>
-    <p style="margin-bottom:6px;">該当するものを開いてください。どれを使っても、登録する情報（上の2つ）は同じです。</p>
+    <h3>いちばんカンタン：つなぎ方を、AIに教えてもらう</h3>
+    <p style="margin-bottom:0;">設定画面のどこを触ればいいか分からなくても大丈夫。下の文を<strong>そのままAIに送れば</strong>、あなたが使っているアプリに合わせて、<strong>押す場所まで順番に案内</strong>してくれます。〔　〕のキーだけ、自分のものに置き換えてください。</p>
+    <div class="copylabel">📋 コピーして送る</div>
+    <div class="prompt attached">
+      あなた（AI）に、orosy という外部の道具（仕入れのAPI）をつないで使えるようにしたいです。「MCP」というしくみで、私がいまこのメッセージを送っているアプリの設定画面から登録します。<br>
+      私がいま使っているアプリで、下の情報を<strong>どこに・どう登録すればいいか、押すボタンや画面の名前まで、初心者にもわかるように順番に</strong>教えてください。もしこのアプリがこのつなぎ方に対応していない場合は、その旨と、いちばん簡単な代わりの方法を教えてください。<br><br>
+      【登録する情報】<br>
+      ・つなぎ方：MCP（リモート／HTTP）<br>
+      ・接続先のURL：https://4tmfjjxevd.execute-api.ap-northeast-1.amazonaws.com/mcp<br>
+      ・認証：Authorization というヘッダーに「Bearer 〔あなたのAPIキー〕」を設定
+      <span class="tip">〔あなたのAPIキー〕→ ポータルで発行したキーに置き換え。あとはAIが教えてくれる場所に、上の「接続先URL」と「キー」を入れて保存するだけです。</span>
+    </div>
+    <div class="next"><b>✅ 次へ：</b>AIの案内どおりに設定し終えたら、STEP2 の「手順1」で本当につながったかを確認します。うまくいかないときは、AIに「その画面が見つからない」「エラーが出た」とそのまま返信すれば、続けて助けてくれます。</div>
+
+    <h3>自分で設定する場合（手動）</h3>
+    <p style="margin-bottom:6px;">やり方が分かる方は、下から該当するものを開いてください。登録する情報（上の接続情報）は、どれも同じです。</p>
 
     <details>
-      <summary>アプリの「設定」画面からつなぐ（コード不要・いちばんカンタン）</summary>
+      <summary>アプリの「設定」画面から手で登録する（コード不要）</summary>
       <div class="body">
         <p>Claude・ChatGPT などのアプリ／ブラウザ版には、外部サービスを追加する設定があります（「<strong>コネクタ</strong>」「<strong>MCPサーバー</strong>」などと呼ばれます）。</p>
         <ol>
