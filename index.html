@@ -153,7 +153,7 @@
     <p>
       「つなぐ」とは、あなたのAIに <strong>「orosy の道具（仕入れのAPI）を使っていいよ」と一度だけ許可する</strong>ことです。
       スマホに新しいアプリを1つ入れるようなもので、<strong>最初の1回だけ</strong>。これさえ済めば、あとは話しかけるだけになります。
-      つなぎ方には <strong>MCP</strong> という共通のしくみを使い、お使いのAIアプリの「設定」画面で行います。
+      つなぎ方には <strong>MCP</strong> という共通のしくみを使いますが、<strong>やり方を覚える必要はありません</strong>——次に説明するとおり、AIに任せてしまえばOKです。
     </p>
 
     <p style="margin-bottom:6px;">まず、下の「接続情報」を用意します（このあと使います）。</p>
@@ -163,19 +163,36 @@
     </div>
     <p class="cap" style="text-align:left;margin-top:-6px;">「〈あなたのAPIキー〉」は、ポータルで発行したご自身のキーに置き換えます。</p>
 
-    <h3>いちばんカンタン：つなぎ方を、AIに教えてもらう</h3>
-    <p style="margin-bottom:0;">設定画面のどこを触ればいいか分からなくても大丈夫。下の文を<strong>そのままAIに送れば</strong>、あなたが使っているアプリに合わせて、<strong>押す場所まで順番に案内</strong>してくれます。〔　〕のキーだけ、自分のものに置き換えてください。</p>
-    <div class="copylabel">📋 コピーして送る</div>
+    <h3>いちばんカンタン：AIに「とにかく繋いで」と丸投げする</h3>
+    <p style="margin-bottom:2px;">
+      じつは、いちばん確実なのは<strong>手順を理解しようとしないこと</strong>です。
+      AIに<strong>丸投げして、言われたとおりに1つずつ動くだけ</strong>。1回で完璧にやろうとせず、分からなければ「もっと簡単に」「代わりにやって」と<strong>押し返していくうちに繋がります</strong>。
+      まず、下の文をそのまま送ってください（〔　〕のキーだけ自分のものに置き換え）。
+    </p>
+    <div class="copylabel">📋 まず、これを送る</div>
     <div class="prompt attached">
-      あなた（AI）に、orosy という外部の道具（仕入れのAPI）をつないで使えるようにしたいです。「MCP」というしくみで、私がいまこのメッセージを送っているアプリの設定画面から登録します。<br>
-      私がいま使っているアプリで、下の情報を<strong>どこに・どう登録すればいいか、押すボタンや画面の名前まで、初心者にもわかるように順番に</strong>教えてください。もしこのアプリがこのつなぎ方に対応していない場合は、その旨と、いちばん簡単な代わりの方法を教えてください。<br><br>
-      【登録する情報】<br>
+      orosy という「仕入れのAPI」を、あなた（AI）から使えるようにしたいです。私は詳しくないので、<strong>とにかく使える状態にしてください</strong>。<br>
+      あなた自身で設定できるなら、そのまま進めてください。私の操作が必要なときは、<strong>専門用語を使わず、私が次に押すボタン・開く画面を「1つだけ」</strong>教えてください。私が「できた」と返したら、次の1つに進んでください。<strong>一度にたくさん説明しないでください。</strong><br><br>
+      【接続に使う情報】<br>
       ・つなぎ方：MCP（リモート／HTTP）<br>
       ・接続先のURL：https://4tmfjjxevd.execute-api.ap-northeast-1.amazonaws.com/mcp<br>
       ・認証：Authorization というヘッダーに「Bearer 〔あなたのAPIキー〕」を設定
-      <span class="tip">〔あなたのAPIキー〕→ ポータルで発行したキーに置き換え。あとはAIが教えてくれる場所に、上の「接続先URL」と「キー」を入れて保存するだけです。</span>
+      <span class="tip">〔あなたのAPIキー〕→ ポータルで発行したキーに置き換え。あとはAIの言うことに、そのまま従うだけです。</span>
     </div>
-    <div class="next"><b>✅ 次へ：</b>AIの案内どおりに設定し終えたら、STEP2 の「手順1」で本当につながったかを確認します。うまくいかないときは、AIに「その画面が見つからない」「エラーが出た」とそのまま返信すれば、続けて助けてくれます。</div>
+
+    <p style="margin:20px 0 8px;font-weight:700;font-family:var(--sans);color:var(--ink);font-size:15px;">つまずいたら、この一言をそのまま返す 👇</p>
+    <div class="mini">
+      <ul style="margin:0;font-family:var(--sans);font-size:14.5px;color:var(--ink2);padding-left:1.2em;line-height:1.7;">
+        <li>「<strong>よく分からないので、もっと簡単に説明して</strong>」</li>
+        <li>「<strong>その画面が見つからない。どうやって開くの？</strong>」</li>
+        <li>「<strong>できれば、あなたが代わりにやっておいて</strong>」</li>
+        <li>「<strong>エラーが出た。〔画面に出た文をそのまま貼る〕。どうすればいい？</strong>」</li>
+        <li>「<strong>このアプリでは難しそう？ なら、一番簡単な別のやり方で繋いで</strong>」</li>
+      </ul>
+      <p style="margin:12px 0 0;font-family:var(--sans);font-size:13px;color:var(--sub);">コツは、遠慮なく「分からない」「やって」と押し返すこと。<strong>理解しようとするより、AIに任せてしまう方が早い</strong>です。繋がるまで、この調子で続ければ大丈夫。</p>
+    </div>
+
+    <div class="next"><b>✅ 繋がったサイン：</b>AIが「接続できました」「orosy が使えます」と言えばOK。念のため、STEP2 の「手順1」でも確かめられます。どうしても繋がらないときは、下の「困ったら」から連絡ください——最初の1回だけ、一緒に繋ぎます。</div>
 
     <h3>自分で設定する場合（手動）</h3>
     <p style="margin-bottom:6px;">やり方が分かる方は、下から該当するものを開いてください。登録する情報（上の接続情報）は、どれも同じです。</p>
